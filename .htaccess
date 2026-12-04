@@ -1,0 +1,17 @@
+# ProtectLine Exports: Apache rules for a React single-page site on Hostinger
+Options -Indexes
+DirectorySlash Off
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Serve a pre-generated page (e.g. /products -> /products.html) when one exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Everything else that is not a real file goes to the app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
+</IfModule>
